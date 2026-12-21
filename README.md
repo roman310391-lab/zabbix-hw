@@ -13,7 +13,9 @@ apt update && apt install -y postgresql
 
 # Подключение репозитория Zabbix 8.0 для Debian 13 (с официального конфигуратора [zabbix.com/download](https://zabbix.com/download))
 wget [https://repo.zabbix.com/zabbix/8.0/release/debian/pool/main/z/zabbix-release/zabbix-release_latest_8.0+debian13_all.deb](https://repo.zabbix.com/zabbix/8.0/release/debian/pool/main/z/zabbix-release/zabbix-release_latest_8.0+debian13_all.deb)
+
 dpkg -i zabbix-release_latest_8.0+debian13_all.deb
+
 apt update
 
 # Установка Zabbix Server, веб-интерфейса и агента
