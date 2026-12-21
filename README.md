@@ -1,7 +1,4 @@
 # Домашнее задание к занятию «Система мониторинга Zabbix»
-
-**Студент:** Роман Кузнецов
-
 ---
 
 ## Задание 1. Установка Zabbix Server с веб-интерфейсом
@@ -10,7 +7,7 @@
 
 ### Использованные команды (хост `netology2` — Zabbix Server)
 
-```bash
+
 # Установка PostgreSQL
 apt update && apt install -y postgresql
 
@@ -29,7 +26,7 @@ su - postgres -c "createdb -O zabbix zabbix"
 # Импорт начальной схемы БД
 zcat /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz | sudo -u zabbix psql zabbix
 
-# В /etc/zabbix/zabbix_server.conf указан параметр DBPassword=<пароль>
+В /etc/zabbix/zabbix_server.conf указан параметр DBPassword=<пароль>
 
 # Запуск и добавление служб в автозагрузку
 systemctl restart zabbix-server zabbix-agent apache2
@@ -37,7 +34,7 @@ systemctl enable zabbix-server zabbix-agent apache2
 
 ---
 
-Задание 2. Установка Zabbix Agent на два хоста
+# Задание 2. Установка Zabbix Agent на два хоста
 Хост 1 (Zabbix server / netology2, Debian 13): агент установлен вместе с сервером (127.0.0.1:10050).
 Хост 2 (roman-mail, Ubuntu 24.04 Noble): агент установлен отдельно, хосты связаны по внутренней сети VirtualBox (enp0s8: сервер 192.168.56.10, агент 192.168.56.20).
 Использованные команды
@@ -65,12 +62,17 @@ sudo systemctl enable zabbix-agent
 sudo systemctl status zabbix-agent --no-pager
 sudo tail -n 20 /var/log/zabbix/zabbix_agentd.log
 
-Панель управления Zabbix
+
+
+# Панель управления Zabbix
 <img width="1679" height="976" alt="Screenshot_62" src="https://github.com/user-attachments/assets/85adcd8b-4a24-41e3-828a-71a119913543" />
-Список хостов Zabbix
+
+# Список хостов Zabbix
 <img width="1679" height="932" alt="Screenshot_75" src="https://github.com/user-attachments/assets/04ad6acf-e318-4124-b4c4-dda3a1396fde" />
-Лог Zabbix Agent
+
+# Лог Zabbix Agent
 <img width="1138" height="1010" alt="Screenshot_73" src="https://github.com/user-attachments/assets/a5e18535-426e-456d-a535-0cb10974e959" />
-Последние данные Zabbix
+
+# Последние данные Zabbix
 <img width="1679" height="972" alt="Screenshot_76" src="https://github.com/user-attachments/assets/7965f360-2b76-4dfa-b619-cdd6c7e4ac61" />
 <img width="1651" height="976" alt="Screenshot_81" src="https://github.com/user-attachments/assets/e158d092-af93-40c7-b2c0-70e67affc450" />
